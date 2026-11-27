@@ -1,5 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import Main from "./components/pages/main.vue";
+</script>
 
-<template></template>
+<template>
+  <Main />
+</template>
 
 <style scoped></style>

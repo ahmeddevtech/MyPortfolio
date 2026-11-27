@@ -9,7 +9,7 @@ export const useMainStore = defineStore('mainStore',() => {
     firstName: 'Benhamadi',
     lastName: 'Ahmed Abdelkader',
     age: year - 2007,
-    profileImg : '/imgs/profileImg',
+    profileImg : '/imgs/profileImg.jpg',
     country: 'Algeria',
     city: 'Tlemcen',
     email: 'ahmed.benhamadi.dev@gmail.com',
@@ -36,11 +36,9 @@ export const useMainStore = defineStore('mainStore',() => {
     subDomains: ['Front-end Designer', 'Arduino controling'],
   });
 
-  const description = createDescription(myInfo);
-
-  function createDescription(Info: MyInfo): string {
-    const domains = Info.subDomains.join(" & ");
-    return `${Info.generalDomain} student in ${Info.city}, ${Info.country} — focused on ${domains}.`;
+  function createDescription(): string {
+    const domains = myInfo.subDomains.join(" & ");
+    return `${myInfo.generalDomain} student in ${myInfo.city}, ${myInfo.country} — focused on ${domains}.`;
   }
 
   function getSocialMediaAccByType(type: string): socialMediaAcc | undefined {
@@ -49,7 +47,6 @@ export const useMainStore = defineStore('mainStore',() => {
 
   return{
     myInfo,
-    description,
     createDescription,
     getSocialMediaAccByType,
   }

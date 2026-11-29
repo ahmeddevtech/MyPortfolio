@@ -23,7 +23,7 @@ const description: string = mainStore.createDescription();
       <div class="flex-1/2 flex flex-col gap-50">
         <div>
           <h1
-            class="text-8xl font-bold font-[Mogra] drop-shadow-xl/40 drop-shadow-cyan-500/50"
+            class="text-8xl font-bold font-[Mogra] drop-shadow-xl/40 drop-shadow-cyan-500/50 hover:scale-105 transition-all duration-300 cursor-pointer"
           >
             PORTFOLIO
           </h1>

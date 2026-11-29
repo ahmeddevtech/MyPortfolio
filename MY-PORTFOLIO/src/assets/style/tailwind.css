@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Mogra&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 @import "tailwindcss";
 
 a {
@@ -10,5 +11,6 @@ a {
   body {
     background-color: #fff;
     color: #fff;
+    font-family: Montserrat, Arial, sans-serif;
   }
 }

@@ -21,14 +21,14 @@ export const useMainStore = defineStore('mainStore',() => {
         icon: '/icons/socialMedia-icons/github.svg',
       },
       {
-        accountType: 'linkdin',
-        url: 'https://www.linkedin.com/in/benhamadi-ahmed-abdelkader-24555b3a9/',
-        icon: '/icons/socialMedia-icons/linkdin.svg',
-      },
-      {
         accountType: 'telegram',
         url: 'https://t.me/ahmed_dev0',
         icon: '/icons/socialMedia-icons/telegram.svg',
+      },
+      {
+        accountType: 'linkdin',
+        url: 'https://www.linkedin.com/in/benhamadi-ahmed-abdelkader-24555b3a9/',
+        icon: '/icons/socialMedia-icons/linkdin.svg',
       },
     ],
     work: 'student',

@@ -22,11 +22,17 @@ const description: string = mainStore.createDescription();
     >
       <div class="flex-1/2 flex flex-col gap-50">
         <div>
-          <h1 class="text-8xl font-bold">PORTFOLIO</h1>
+          <h1
+            class="text-8xl font-bold font-[Mogra] drop-shadow-xl/40 drop-shadow-cyan-500/50"
+          >
+            PORTFOLIO
+          </h1>
         </div>
         <div>
           <div>
-            <h1 class="text-4xl font-bold">
+            <h1
+              class="text-4xl font-bold drop-shadow-xl/20 drop-shadow-cyan-500/30"
+            >
               hello, i'm {{ mainStore.myInfo.firstName }}
               {{ mainStore.myInfo.lastName }}
             </h1>
@@ -34,9 +40,11 @@ const description: string = mainStore.createDescription();
               {{ description }}
             </p>
           </div>
-          <div class="flex flex-row items-center justify-start gap-10 mt-10">
+          <div
+            class="social-links flex flex-row items-center justify-start gap-10 mt-10"
+          >
             <div
-              class="inline-block"
+              class="social-link inline-block bg-white rounded-full p-1 cursor-pointer drop-shadow-lg drop-shadow-cyan-500/50 hover:bg-white/30 hover:drop-shadow-xl hover:drop-shadow-cyan-500/100 hover:scale-110 transition-all duration-300"
               v-for="social in mainStore.myInfo.socialMediaAccounts"
               :key="social.accountType"
             >
@@ -52,15 +60,31 @@ const description: string = mainStore.createDescription();
         </div>
       </div>
 
-      <div class="flex-1/2">
+      <div class="flex-1/3 relative">
         <img
-          class="w-full min-w-85 rounded-none object-cover"
+          class="w-full min-w-85 rounded-none object-cover drop-shadow-xl/30 drop-shadow-cyan-500/30 transition-all duration-300 cursor-pointer hover:scale-101"
           src="/imgs/profileImg.png"
           alt="Profile Image"
         />
+        <div
+          class="bg-cyan-500/30 absolute w-5 h-5 rounded-full top-0 left-full m-[-10px] animate-ping"
+        ></div>
+        <div
+          class="bg-cyan-500/50 absolute w-3 h-3 rounded-full top-0 left-full m-[-6px]"
+        ></div>
       </div>
     </div>
   </section>
 </template>
 
-<style scoped></style>
+<style scoped>
+.social-links .social-link:nth-child(3) {
+  background-color: white;
+  padding: 0;
+  border-radius: 6px;
+  padding: 5px;
+}
+.social-links .social-link:nth-child(3):hover {
+  background-color: rgba(255, 255, 255, 0.3);
+}
+</style>

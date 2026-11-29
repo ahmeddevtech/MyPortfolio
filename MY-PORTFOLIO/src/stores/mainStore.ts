@@ -33,12 +33,12 @@ export const useMainStore = defineStore('mainStore',() => {
     ],
     work: 'student',
     generalDomain: 'Computer Science',
-    subDomains: ['Front-end Designer', 'Arduino controling'],
+    subDomains: ['Front-end Designer', 'Arduino controlling'],
   });
 
   function createDescription(): string {
     const domains = myInfo.subDomains.join(" & ");
-    return `${myInfo.generalDomain} student in ${myInfo.city}, ${myInfo.country} — focused on ${domains}.`;
+    return `Im ${myInfo.age} years old, ${myInfo.generalDomain} ${myInfo.work} in ${myInfo.city}, ${myInfo.country} — focused on ${domains}.`;
   }
 
   function getSocialMediaAccByType(type: string): socialMediaAcc | undefined {

@@ -20,7 +20,7 @@ const description: string = mainStore.createDescription();
     <div
       class="z-10 relative w-full max-w-[1200px] mx-auto px-15 py-8 flex flex-row justify-center items-center gap-25"
     >
-      <div class="flex-1/2 flex flex-col gap-50">
+      <div class="flex-1/2 flex flex-col gap-30">
         <div>
           <h1
             class="text-8xl font-bold font-[Mogra] drop-shadow-xl/40 drop-shadow-cyan-500/50 hover:scale-105 transition-all duration-300 cursor-pointer"
@@ -36,8 +36,12 @@ const description: string = mainStore.createDescription();
               hello, i'm {{ mainStore.myInfo.firstName }}
               {{ mainStore.myInfo.lastName }}
             </h1>
-            <p class="text-lg mt-10">
+            <p class="text-xl mt-10">
               {{ description }}
+            </p>
+            <p class="text-lg my-4">Email : {{ mainStore.myInfo.email }}</p>
+            <p class="text-lg my-4">
+              Phone : {{ mainStore.myInfo.phoneNumber }}
             </p>
           </div>
           <div

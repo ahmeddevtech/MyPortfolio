@@ -3,31 +3,38 @@ import Header from "../layout/Header.vue";
 import { useMainStore } from "../../stores/mainStore";
 
 const mainStore = useMainStore();
+const description: string = mainStore.createDescription();
 </script>
 
 <template>
-  <section
-    class="relative w-full h-screen bg-zinc-300 flex items-center justify-center"
-  >
-    <div class="absolute inset-10 z-0">
+  <section class="min-h-screen relative flex items-center">
+    <div class="absolute inset-5 z-0">
       <img
         class="w-full h-full object-cover rounded-4xl"
-        src="/imgs/patterns/pattern5.png"
+        src="/imgs/patterns/pattern6.png"
         alt="Wallpaper"
       />
     </div>
+    <Header class="relative z-10"></Header>
+
     <div
-      class="container relative z-10 flex flex-col items-center justify-center gap-4"
+      class="z-10 relative w-full max-w-[1200px] mx-auto px-15 py-8 flex flex-row justify-center items-center gap-25"
     >
-      <Header />
-      <div class="flex items-center justify-center gap-4">
+      <div class="flex-1/2 flex flex-col gap-50">
         <div>
-          <h1>
-            hello, i'm {{ mainStore.myInfo.firstName }}
-            {{ mainStore.myInfo.lastName }}
-          </h1>
-          <p>{{ mainStore.createDescription() }}</p>
-          <div class="flex items-center justify-start gap-4">
+          <h1 class="text-8xl font-bold">PORTFOLIO</h1>
+        </div>
+        <div>
+          <div>
+            <h1 class="text-4xl font-bold">
+              hello, i'm {{ mainStore.myInfo.firstName }}
+              {{ mainStore.myInfo.lastName }}
+            </h1>
+            <p class="text-lg mt-10">
+              {{ description }}
+            </p>
+          </div>
+          <div class="flex flex-row items-center justify-start gap-10 mt-10">
             <div
               class="inline-block"
               v-for="social in mainStore.myInfo.socialMediaAccounts"
@@ -43,13 +50,14 @@ const mainStore = useMainStore();
             </div>
           </div>
         </div>
-        <div>
-          <img
-            class="w-100 h-100 rounded-4xl object-cover"
-            src="/imgs/profileImg.jpg"
-            alt="Profile Image"
-          />
-        </div>
+      </div>
+
+      <div class="flex-1/2">
+        <img
+          class="w-full min-w-85 rounded-none object-cover"
+          src="/imgs/profileImg.png"
+          alt="Profile Image"
+        />
       </div>
     </div>
   </section>

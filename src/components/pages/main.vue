@@ -15,10 +15,6 @@ const description: string = mainStore.createDescription();
         alt="Wallpaper"
       />
     </div>
-    <Header
-      class="absolute top-10 left-[50%] transform -translate-x-1/2 flex z-10"
-    ></Header>
-
     <div
       class="z-10 relative w-full max-w-[1200px] mx-auto px-15 py-8 flex flex-row justify-center items-center gap-25"
     >

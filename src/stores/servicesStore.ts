@@ -2,8 +2,6 @@ import type { service, skill } from "@/assets/types/interfaces";
 import { defineStore } from "pinia";
 import { reactive } from "vue";
 
-
-
 export const useServicesStore = defineStore('servicesStore',() => {
   const services: Array<service> = reactive([
   {

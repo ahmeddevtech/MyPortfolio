@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Header from "../layout/Header.vue";
 import { useMainStore } from "../../stores/mainStore";
 
 const mainStore = useMainStore();

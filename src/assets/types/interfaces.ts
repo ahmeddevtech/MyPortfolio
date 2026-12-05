@@ -38,3 +38,12 @@ export interface project{
   description: string,
   usedLanguages: Array<string>,
 }
+
+export interface BinaryRainOptions {
+  color?: string
+  bgColor?: string
+  trailAlpha?: number
+  fontSize?: number
+  speedMs?: number
+  density?: number
+}

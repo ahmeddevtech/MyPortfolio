@@ -49,7 +49,7 @@ export function useBlurShiftter(
     } else if (currentRoute === "/services") {
       moveBlur("90%");
     } else if (currentRoute === "/projects") {
-      moveBlur("192%");
+      moveBlur("185%");
     }
   }
 

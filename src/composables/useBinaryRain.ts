@@ -41,24 +41,56 @@ export function useBinaryRain(
     container.prepend(canvas)
   }
 
-  const setupCanvas = (container: HTMLElement) => {
-    ensureCanvas(container)
-    if (!canvas) return
+const setupCanvas = (container: HTMLElement) => {
+  ensureCanvas(container)
+  if (!canvas) return
 
-    const rect = container.getBoundingClientRect()
-    canvas.width = Math.max(1, Math.floor(rect.width))
-    canvas.height = Math.max(1, Math.floor(rect.height))
+  const rect = container.getBoundingClientRect()
+  const newWidth = Math.max(1, Math.floor(rect.width))
+  const newHeight = Math.max(1, Math.floor(rect.height))
 
-    ctx = canvas.getContext('2d')
-    step = Math.max(8, fontSize / Math.max(0.1, density))
+  if (canvas.width === newWidth && canvas.height === newHeight && drops.length > 0) {
+    return
+  }
 
-    const columns = Math.max(1, Math.floor(canvas.width / step))
-    const maxStartOffset = Math.max(1, Math.floor(canvas.height / fontSize))
+  let snapshot: HTMLCanvasElement | null = null
+  if (canvas.width > 0 && canvas.height > 0 && drops.length > 0) {
+    snapshot = document.createElement('canvas')
+    snapshot.width = canvas.width
+    snapshot.height = canvas.height
+    snapshot.getContext('2d')?.drawImage(canvas, 0, 0)
+  }
 
+  canvas.width = newWidth
+  canvas.height = newHeight
+
+  ctx = canvas.getContext('2d')
+
+  if (ctx) {
+    ctx.fillStyle = `rgb(${bgColor})`
+    ctx.fillRect(0, 0, newWidth, newHeight)
+    if (snapshot) {
+      ctx.drawImage(snapshot, 0, 0)
+    }
+  }
+
+  step = Math.max(8, fontSize / Math.max(0.1, density))
+  const columns = Math.max(1, Math.floor(newWidth / step))
+  const maxStartOffset = Math.max(1, Math.floor(newHeight / fontSize))
+
+  if (drops.length === 0) {
     drops = Array.from({ length: columns }, () =>
       -Math.floor(Math.random() * maxStartOffset)
     )
+  } else if (columns > drops.length) {
+    const extraDrops = Array.from({ length: columns - drops.length }, () =>
+      -Math.floor(Math.random() * maxStartOffset)
+    )
+    drops.push(...extraDrops)
+  } else if (columns < drops.length) {
+    drops.length = columns
   }
+}
 
   const drawFrame = () => {
     if (!canvas || !ctx) return

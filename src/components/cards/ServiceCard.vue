@@ -15,13 +15,22 @@ const props = defineProps<{
       boxShadow: `inset 0px -20px 40px ${props.color}`,
     }"
   >
-    <div class="flex flex-col justify-center items-center gap-2">
-      <img :src="props.icon" alt="logo" class="w-14 h-14" />
-      <h2 class="text-xl font-bold">
+    <div class="flex flex-col justify-center items-center gap-2 p">
+      <img
+        :src="props.icon"
+        alt="logo"
+        class="w-16 h-16 p-2 rounded-xl bg-white/8"
+        :style="{
+          boxShadow: `inset 0px -20px 10px ${props.color}`,
+        }"
+      />
+      <h2 class="text-md font-bold">
         {{ props.serviceName }}
       </h2>
     </div>
-    <p>{{ props.description }}</p>
+    <p class="text-sm text-gray-300">
+      {{ props.description }}
+    </p>
     <div
       v-if="!props.isAvailable"
       class="w-28 h-10 bg-red-500 rounded-lg flex justify-center items-center"

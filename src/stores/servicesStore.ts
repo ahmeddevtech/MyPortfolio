@@ -38,8 +38,8 @@ export const useServicesStore = defineStore('servicesStore',() => {
     { skillName: "Vue.JS", icon: "/icons/skills-icons/vuejs.svg" },
     { skillName: "TailwindCSS", icon: "/icons/skills-icons/tailwindcss.svg" },
     { skillName: "C programming", icon: "/icons/skills-icons/c.svg" },
-    { skillName: "sketch", icon: "/icons/skills-icons/sketch.svg" },
-    { skillName: "python", icon: "/icons/skills-icons/python.svg" },
+    { skillName: "Sketch", icon: "/icons/skills-icons/sketch.svg" },
+    { skillName: "Python", icon: "/icons/skills-icons/python.svg" },
     { skillName: "Java", icon: "/icons/skills-icons/java.svg" },
     { skillName: "Git", icon: "/icons/skills-icons/git.svg" },
   ]);

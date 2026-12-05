@@ -1,13 +1,15 @@
 <script setup lang="ts">
 import { ref } from "vue";
-import type { service } from "../../assets/types/interfaces.ts";
-import ServiceCard from "../cards/ServiceCard.vue";
-import { useServicesStore } from "../../stores/servicesStore";
+import type { service } from "@/assets/types/interfaces";
+import { useServicesStore } from "@/stores/servicesStore.ts";
 import { useBinaryRain } from "@/composables/useBinaryRain";
+import ServiceCard from "@/components/cards/ServiceCard.vue";
+import SkillCard from "@/components/cards/SkillCard.vue";
 
 const bgDiv = ref<HTMLElement | null>(null);
 const servicesStore = useServicesStore();
 const services: Array<service> = servicesStore.services;
+const fullSkills = servicesStore.skills;
 const skillIcons = servicesStore.skills.map((skill) => skill.icon);
 useBinaryRain(bgDiv, {
   color: "#fff",
@@ -38,13 +40,11 @@ const colors = [
       class="services relative w-full max-w-[1200px] mx-auto z-10 p-10 py-20 pt-32"
     >
       <h1
-        class="text-3xl font-bold mb-10 drop-shadow-md drop-shadow-cyan-500 inline-block hover:drop-shadow-cyan-700 hover:text-4xl transition-all duration-300"
+        class="text-3xl font-bold mb-10 drop-shadow-md drop-shadow-cyan-500 inline-block hover:drop-shadow-cyan-700 hover:animate-pulse transition-all duration-300 cursor-pointer"
       >
         My Services
       </h1>
-      <div
-        class="service-cards max-w-7xl min-h-180 grid grid-flow-col grid-rows-3 gap-10"
-      >
+      <div class="service-cards max-w-7xl min-h-180 grid grid-cols-3 gap-10">
         <ServiceCard
           v-if="services[0]"
           :serviceName="services[0].serviceName"
@@ -52,7 +52,7 @@ const colors = [
           :description="services[0].description"
           :isAvailable="services[0].isAvailable"
           :color="colors[0]"
-          class="row-span-2 col-span-1"
+          class="col-span-2"
         />
         <ServiceCard
           v-if="services[1]"
@@ -61,7 +61,7 @@ const colors = [
           :description="services[1].description"
           :isAvailable="services[1].isAvailable"
           :color="colors[1]"
-          class="col-span-2 row-span-1"
+          class="col-span-1"
         />
         <ServiceCard
           v-if="services[2]"
@@ -70,13 +70,9 @@ const colors = [
           :description="services[2].description"
           :isAvailable="services[2].isAvailable"
           :color="colors[2]"
-          class="col-span-2 row-span-1"
+          class="col-span-1"
         />
-        <button
-          class="col-span-1 row-span-1 bg-transparent border-2 border-cyan-500 drop-shadow-lg drop-shadow-cyan-500 text-white font-bold py-2 px-4 rounded-lg"
-        >
-          Projects
-        </button>
+
         <ServiceCard
           v-if="services[3]"
           :serviceName="services[3].serviceName"
@@ -84,11 +80,91 @@ const colors = [
           :description="services[3].description"
           :isAvailable="services[3].isAvailable"
           :color="colors[3]"
-          class="col-span-1 row-span-2"
+          class="col-span-2"
         />
+      </div>
+      <div class="mt-20">
+        <h2
+          class="text-3xl font-bold mb-10 drop-shadow-md drop-shadow-cyan-500 inline-block hover:drop-shadow-cyan-700 hover:animate-pulse transition-all duration-300 cursor-pointer"
+        >
+          Skills
+        </h2>
+        <div
+          class="my-4 mx-auto w-[90%] flex overflow-x-auto py-2 hide-scrollbar edge-blur"
+        >
+          <div
+            class="flex flex-row justify-center items-center gap-4 pr-1 group"
+          >
+            <SkillCard
+              v-for="skill in fullSkills"
+              :key="skill.skillName"
+              :skillName="skill.skillName"
+              :icon="skill.icon"
+              class="w-62"
+              style="flex: 0 0 auto"
+            />
+          </div>
+          <div class="flex flex-row justify-center items-center gap-4 group">
+            <SkillCard
+              v-for="skill in fullSkills"
+              :key="skill.skillName"
+              :skillName="skill.skillName"
+              :icon="skill.icon"
+              class="w-62"
+              style="flex: 0 0 auto"
+            />
+          </div>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
-<style scoped></style>
+<style scoped>
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.edge-blur {
+  position: relative;
+}
+
+.edge-blur::before,
+.edge-blur::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  width: 4.5rem;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.edge-blur::before {
+  left: 0;
+  mask-image: linear-gradient(to right, black, transparent);
+}
+
+.edge-blur::after {
+  right: 0;
+  mask-image: linear-gradient(to left, black, transparent);
+}
+
+.group {
+  animation: spin 12s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    translate: 0;
+  }
+  to {
+    translate: -100%;
+  }
+}
+</style>

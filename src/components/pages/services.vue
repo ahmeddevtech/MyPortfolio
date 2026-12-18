@@ -188,7 +188,7 @@ const colors = [
 }
 
 .group {
-  animation: spin 12s linear infinite;
+  animation: spin 15s linear infinite;
 }
 
 @keyframes spin {

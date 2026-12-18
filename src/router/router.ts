@@ -10,7 +10,7 @@ const router = createRouter({
     {path: "/", component: main, name: 'home'},
     {path: "/services", component: services, name: 'services'},
     {path: "/projects", component: projects, name: 'projects'},
-    { path: "/:catchAll(.*)", component: NotFound },
+    { path: "/:catchAll(.*)", component: NotFound, name: "not-found" },
   ],
 });
 

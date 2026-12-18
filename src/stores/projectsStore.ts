@@ -29,7 +29,7 @@ export const useProjectStore = defineStore('projectStore', () => {
       img: withBase('/imgs/projects-imgs/python-projects.png'),
       description: 'I built this python projects serie as a way to build projects and master python in the same time, Go head take a look about my python projects.',
       usedLanguages: ['Python'],
-      projectURL: "https://github.com/ahmeddevtech/Python_Projects_Serie",
+      projectURL: "https://github.com/ahmeddevtech/Python_Space",
     },
   ]);
 

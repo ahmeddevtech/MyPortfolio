@@ -1,8 +1,19 @@
+<script lang="ts">
+let animateHomeOnNextVisit = false;
+</script>
+
 <script setup lang="ts">
+import { onBeforeRouteLeave } from "vue-router";
 import { useMainStore } from "../../stores/mainStore";
 
 const mainStore = useMainStore();
 const description: string = mainStore.createDescription();
+const animateOnReturn = animateHomeOnNextVisit;
+animateHomeOnNextVisit = false;
+
+onBeforeRouteLeave((to) => {
+  animateHomeOnNextVisit = to.name === "services" || to.name === "projects";
+});
 </script>
 
 <template>
@@ -20,14 +31,18 @@ const description: string = mainStore.createDescription();
       <div class="flex-1/2 flex flex-col gap-20">
         <div>
           <h1
-            class="fade-in text-8xl font-bold font-[Mogra] drop-shadow-xl/40 drop-shadow-cyan-500/50 hover:scale-105 transition-all duration-300 cursor-pointer"
-            style="animation-delay: 100ms"
+            class="text-8xl font-bold font-[Mogra] drop-shadow-xl/40 drop-shadow-cyan-500/50 hover:scale-105 transition-all duration-300 cursor-pointer"
+            :class="{ 'fade-in': animateOnReturn }"
+            :style="animateOnReturn ? { animationDelay: '100ms' } : undefined"
           >
             PORTFOLIO
           </h1>
         </div>
-        <div>
-          <div class="fade-in" style="animation-delay: 280ms">
+        <div
+          :class="{ 'fade-in': animateOnReturn }"
+          :style="animateOnReturn ? { animationDelay: '280ms' } : undefined"
+        >
+          <div>
             <h1
               class="text-4xl font-bold drop-shadow-xl/20 drop-shadow-cyan-500/30"
             >
@@ -46,10 +61,15 @@ const description: string = mainStore.createDescription();
             class="social-links flex flex-row items-center justify-start gap-10 mt-10"
           >
             <div
-              class="social-link fade-in inline-block bg-white rounded-full p-1 cursor-pointer drop-shadow-lg drop-shadow-cyan-500/50 hover:bg-white/30 hover:drop-shadow-xl hover:drop-shadow-cyan-500/100 hover:scale-110 transition-all duration-300"
+              class="social-link inline-block bg-white rounded-full p-1 cursor-pointer drop-shadow-lg drop-shadow-cyan-500/50 hover:bg-white/30 hover:drop-shadow-xl hover:drop-shadow-cyan-500/100 hover:scale-110 transition-all duration-300"
               v-for="(social, index) in mainStore.myInfo.socialMediaAccounts"
               :key="social.accountType"
-              :style="{ animationDelay: `${550 + index * 120}ms` }"
+              :class="{ 'fade-in': animateOnReturn }"
+              :style="
+                animateOnReturn
+                  ? { animationDelay: `${550 + index * 120}ms` }
+                  : undefined
+              "
             >
               <a :href="social.url" target="_blank" rel="noopener noreferrer">
                 <img
@@ -65,8 +85,9 @@ const description: string = mainStore.createDescription();
 
       <div class="flex-1/3 relative">
         <img
-          class="fade-in w-full min-w-85 rounded-none object-cover drop-shadow-xl/30 drop-shadow-cyan-500/30 transition-all duration-300 cursor-pointer hover:scale-101"
-          style="animation-delay: 400ms"
+          class="w-full min-w-85 rounded-none object-cover drop-shadow-xl/30 drop-shadow-cyan-500/30 transition-all duration-300 cursor-pointer hover:scale-101"
+          :class="{ 'fade-in': animateOnReturn }"
+          :style="animateOnReturn ? { animationDelay: '400ms' } : undefined"
           src="/imgs/profileImg.png"
           alt="Profile Image"
         />
@@ -83,11 +104,13 @@ const description: string = mainStore.createDescription();
 
 <style scoped>
 .fade-in {
-  opacity: 0;
-  animation: fade-in 650ms ease-out forwards;
+  animation: fade-in 650ms ease-out both;
 }
 
 @keyframes fade-in {
+  from {
+    opacity: 0;
+  }
   to {
     opacity: 1;
   }
@@ -105,8 +128,7 @@ const description: string = mainStore.createDescription();
 
 @media (prefers-reduced-motion: reduce) {
   .fade-in {
-    animation-duration: 0.01ms;
-    animation-delay: 0ms !important;
+    animation: none;
   }
 }
 </style>

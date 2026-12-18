@@ -1,34 +1,37 @@
 import type { MyInfo, socialMediaAcc } from "@/assets/types/interfaces";
 import { defineStore } from "pinia";
-import {reactive} from "vue";
+import { reactive } from "vue";
 
 const year = new Date().getFullYear();
 
-export const useMainStore = defineStore('mainStore',() => {
-  const myInfo: MyInfo =  reactive({
+const withBase = (path: string) =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path.replace(/^\/+/, "")}`;
+
+export const useMainStore = defineStore('mainStore', () => {
+  const myInfo: MyInfo = reactive({
     firstName: 'Benhamadi',
     lastName: 'Ahmed Abdelkader',
     age: year - 2007,
-    profileImg : '/imgs/profileImg.jpg',
+    profileImg: withBase('/imgs/profileImg.jpg'),
     country: 'Algeria',
     city: 'Tlemcen',
     email: 'ahmed.benhamadi.dev@gmail.com',
     phoneNumber: '+213 563 66 45 62',
-    socialMediaAccounts:[
+    socialMediaAccounts: [
       {
         accountType: 'github',
         url: 'https://github.com/ahmeddevtech',
-        icon: '/icons/socialMedia-icons/github.svg',
+        icon: withBase('/icons/socialMedia-icons/github.svg'),
       },
       {
         accountType: 'telegram',
         url: 'https://t.me/ahmed_dev0',
-        icon: '/icons/socialMedia-icons/telegram.svg',
+        icon: withBase('/icons/socialMedia-icons/telegram.svg'),
       },
       {
         accountType: 'linkdin',
         url: 'https://www.linkedin.com/in/benhamadi-ahmed-abdelkader-24555b3a9/',
-        icon: '/icons/socialMedia-icons/linkdin.svg',
+        icon: withBase('/icons/socialMedia-icons/linkdin.svg'),
       },
     ],
     work: 'student',
@@ -45,10 +48,9 @@ export const useMainStore = defineStore('mainStore',() => {
     return myInfo.socialMediaAccounts.find((item) => item.accountType.toLowerCase() === type.toLowerCase());
   }
 
-  return{
+  return {
     myInfo,
     createDescription,
     getSocialMediaAccByType,
-  }
-
-})
+  };
+});

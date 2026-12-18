@@ -12,7 +12,10 @@ const animateOnReturn = animateHomeOnNextVisit;
 animateHomeOnNextVisit = false;
 
 onBeforeRouteLeave((to) => {
-  animateHomeOnNextVisit = to.name === "services" || to.name === "projects";
+  animateHomeOnNextVisit =
+    to.name === "services" ||
+    to.name === "projects" ||
+    to.name === "not-found";
 });
 </script>
 

@@ -3,24 +3,34 @@ import { RouterLink } from "vue-router";
 </script>
 
 <template>
-  <section class="not-found-page">
-    <main class="not-found-content">
-      <p class="error-code">404</p>
-      <h1 class="error-title">This page was not found</h1>
-      <p class="error-description">
+  <section
+    class="flex min-h-screen w-full items-center justify-center bg-[#111] px-6 text-[#f5f5f5]"
+  >
+    <main class="w-full max-w-[600px] text-center">
+      <p class="m-0 text-[70px] font-medium leading-none text-[#a3a3a3]">
+        404
+      </p>
+      <h1
+        class="mt-2 text-[28px] font-semibold leading-[1.35] tracking-[-0.02em]"
+      >
+        This page was not found
+      </h1>
+      <p
+        class="mx-auto mt-2 max-w-[500px] text-[15px] leading-[1.55] text-[#777]"
+      >
         The page you're looking for doesn't exist or has moved. Let's get you
         back to exploring the portfolio.
       </p>
-      <div class="not-found-actions">
+      <div class="mt-[22px] flex justify-center gap-[14px]">
         <RouterLink
           to="/projects"
-          class="action-link primary-action"
+          class="inline-flex items-center justify-center rounded-[4px] bg-[#f2f2f2] px-[17px] py-[10px] text-sm font-medium leading-[1.3] !text-black no-underline transition-colors duration-150 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           View projects
         </RouterLink>
         <RouterLink
           to="/"
-          class="action-link secondary-action"
+          class="inline-flex items-center justify-center rounded-[4px] bg-[#262626] px-[17px] py-[10px] text-sm font-medium leading-[1.3] text-[#eee] no-underline transition-colors duration-150 hover:bg-[#363636] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           Back home
         </RouterLink>
@@ -28,91 +38,3 @@ import { RouterLink } from "vue-router";
     </main>
   </section>
 </template>
-
-<style scoped>
-.not-found-page {
-  display: flex;
-  min-height: 100vh;
-  width: 100%;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background-color: #111;
-  color: #f5f5f5;
-}
-
-.not-found-content {
-  width: 100%;
-  max-width: 600px;
-  text-align: center;
-}
-
-.error-code {
-  margin: 0;
-  color: #a3a3a3;
-  font-size: 70px;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.error-title {
-  margin: 8px 0 0;
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.35;
-}
-
-.error-description {
-  max-width: 500px;
-  margin: 8px auto 0;
-  color: #777;
-  font-size: 15px;
-  line-height: 1.55;
-}
-
-.not-found-actions {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 22px;
-}
-
-.action-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 17px;
-  border-radius: 4px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.3;
-  text-decoration: none;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
-}
-
-.primary-action {
-  background-color: #f2f2f2;
-  color: #171717;
-}
-
-.primary-action:hover {
-  background-color: #fff;
-}
-
-.secondary-action {
-  background-color: #262626;
-  color: #eee;
-}
-
-.secondary-action:hover {
-  background-color: #363636;
-}
-
-.action-link:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-</style>

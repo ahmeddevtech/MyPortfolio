@@ -15,8 +15,8 @@ useBinaryRain(bgDiv, {
   color: "#fff",
   bgColor: "0, 0, 0",
   fontSize: 18,
-  speedMs: 40,
-  density: 0.6,
+  speedMs: 35,
+  density: 0.4,
   svgIcons: skillIcons,
   svgChance: 0.06,
   svgSize: 22,
@@ -40,7 +40,8 @@ const colors = [
       class="services relative w-full max-w-[1200px] mx-auto z-10 p-10 py-20 pt-32"
     >
       <h1
-        class="text-3xl font-bold mb-10 drop-shadow-md drop-shadow-cyan-500 inline-block hover:drop-shadow-cyan-700 hover:animate-pulse transition-all duration-300 cursor-pointer"
+        class="fade-in text-3xl font-bold mb-10 drop-shadow-md drop-shadow-cyan-500 inline-block hover:drop-shadow-cyan-700 hover:animate-pulse transition-all duration-300 cursor-pointer"
+        style="animation-delay: 100ms"
       >
         My Services
       </h1>
@@ -52,7 +53,7 @@ const colors = [
           :description="services[0].description"
           :isAvailable="services[0].isAvailable"
           :color="colors[0]"
-          class="col-span-2"
+          class="fade-in col-span-2"
         />
         <ServiceCard
           v-if="services[1]"
@@ -61,7 +62,7 @@ const colors = [
           :description="services[1].description"
           :isAvailable="services[1].isAvailable"
           :color="colors[1]"
-          class="col-span-1"
+          class="fade-in col-span-1"
         />
         <ServiceCard
           v-if="services[2]"
@@ -70,7 +71,7 @@ const colors = [
           :description="services[2].description"
           :isAvailable="services[2].isAvailable"
           :color="colors[2]"
-          class="col-span-1"
+          class="fade-in col-span-1"
         />
 
         <ServiceCard
@@ -80,17 +81,19 @@ const colors = [
           :description="services[3].description"
           :isAvailable="services[3].isAvailable"
           :color="colors[3]"
-          class="col-span-2"
+          class="fade-in col-span-2"
         />
       </div>
       <div class="mt-20">
         <h2
-          class="text-3xl font-bold mb-10 drop-shadow-md drop-shadow-cyan-500 inline-block hover:drop-shadow-cyan-700 hover:animate-pulse transition-all duration-300 cursor-pointer"
+          class="fade-in text-3xl font-bold mb-10 drop-shadow-md drop-shadow-cyan-500 inline-block hover:drop-shadow-cyan-700 hover:animate-pulse transition-all duration-300 cursor-pointer"
+          style="animation-delay: 700ms"
         >
           Skills
         </h2>
         <div
-          class="my-4 mx-auto w-[90%] flex overflow-x-auto py-2 hide-scrollbar edge-blur"
+          class="fade-in my-4 mx-auto w-[90%] flex overflow-x-auto py-2 hide-scrollbar edge-blur"
+          style="animation-delay: 850ms"
         >
           <div
             class="flex flex-row justify-center items-center gap-4 pr-1 group"
@@ -121,6 +124,35 @@ const colors = [
 </template>
 
 <style scoped>
+.fade-in {
+  animation: fade-in 700ms ease-out both;
+}
+
+.service-cards > :nth-child(1) {
+  animation-delay: 200ms;
+}
+
+.service-cards > :nth-child(2) {
+  animation-delay: 350ms;
+}
+
+.service-cards > :nth-child(3) {
+  animation-delay: 500ms;
+}
+
+.service-cards > :nth-child(4) {
+  animation-delay: 650ms;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 .hide-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -165,6 +197,12 @@ const colors = [
   }
   to {
     translate: -100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
   }
 }
 </style>

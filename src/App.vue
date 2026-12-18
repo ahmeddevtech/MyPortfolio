@@ -7,7 +7,7 @@ import { RouterView } from "vue-router";
   <Header
     class="absolute top-10 left-[50%] transform -translate-x-1/2 flex z-20"
   ></Header>
-  <router-view></router-view>
+  <RouterView />
 </template>
 
 <style scoped></style>

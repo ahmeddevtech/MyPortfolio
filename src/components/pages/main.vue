@@ -20,13 +20,14 @@ const description: string = mainStore.createDescription();
       <div class="flex-1/2 flex flex-col gap-20">
         <div>
           <h1
-            class="text-8xl font-bold font-[Mogra] drop-shadow-xl/40 drop-shadow-cyan-500/50 hover:scale-105 transition-all duration-300 cursor-pointer"
+            class="fade-in text-8xl font-bold font-[Mogra] drop-shadow-xl/40 drop-shadow-cyan-500/50 hover:scale-105 transition-all duration-300 cursor-pointer"
+            style="animation-delay: 100ms"
           >
             PORTFOLIO
           </h1>
         </div>
         <div>
-          <div>
+          <div class="fade-in" style="animation-delay: 280ms">
             <h1
               class="text-4xl font-bold drop-shadow-xl/20 drop-shadow-cyan-500/30"
             >
@@ -45,9 +46,10 @@ const description: string = mainStore.createDescription();
             class="social-links flex flex-row items-center justify-start gap-10 mt-10"
           >
             <div
-              class="social-link inline-block bg-white rounded-full p-1 cursor-pointer drop-shadow-lg drop-shadow-cyan-500/50 hover:bg-white/30 hover:drop-shadow-xl hover:drop-shadow-cyan-500/100 hover:scale-110 transition-all duration-300"
-              v-for="social in mainStore.myInfo.socialMediaAccounts"
+              class="social-link fade-in inline-block bg-white rounded-full p-1 cursor-pointer drop-shadow-lg drop-shadow-cyan-500/50 hover:bg-white/30 hover:drop-shadow-xl hover:drop-shadow-cyan-500/100 hover:scale-110 transition-all duration-300"
+              v-for="(social, index) in mainStore.myInfo.socialMediaAccounts"
               :key="social.accountType"
+              :style="{ animationDelay: `${550 + index * 120}ms` }"
             >
               <a :href="social.url" target="_blank" rel="noopener noreferrer">
                 <img
@@ -63,7 +65,8 @@ const description: string = mainStore.createDescription();
 
       <div class="flex-1/3 relative">
         <img
-          class="w-full min-w-85 rounded-none object-cover drop-shadow-xl/30 drop-shadow-cyan-500/30 transition-all duration-300 cursor-pointer hover:scale-101"
+          class="fade-in w-full min-w-85 rounded-none object-cover drop-shadow-xl/30 drop-shadow-cyan-500/30 transition-all duration-300 cursor-pointer hover:scale-101"
+          style="animation-delay: 400ms"
           src="/imgs/profileImg.png"
           alt="Profile Image"
         />
@@ -79,6 +82,17 @@ const description: string = mainStore.createDescription();
 </template>
 
 <style scoped>
+.fade-in {
+  opacity: 0;
+  animation: fade-in 650ms ease-out forwards;
+}
+
+@keyframes fade-in {
+  to {
+    opacity: 1;
+  }
+}
+
 .social-links .social-link:nth-child(3) {
   background-color: white;
   padding: 0;
@@ -87,5 +101,12 @@ const description: string = mainStore.createDescription();
 }
 .social-links .social-link:nth-child(3):hover {
   background-color: rgba(255, 255, 255, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation-duration: 0.01ms;
+    animation-delay: 0ms !important;
+  }
 }
 </style>

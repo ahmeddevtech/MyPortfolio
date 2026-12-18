@@ -37,6 +37,7 @@ export interface project{
   img: string,
   description: string,
   usedLanguages: Array<string>,
+  projectURL: string
 }
 
 export interface BinaryRainOptions {

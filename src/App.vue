@@ -6,10 +6,12 @@ const route = useRoute();
 </script>
 
 <template>
-  <Header
+  <div
     v-if="route.name !== 'not-found'"
-    class="absolute top-10 left-[50%] transform -translate-x-1/2 flex z-20"
-  ></Header>
+    class="absolute left-1/2 top-4 z-20 w-[calc(100vw-2rem)] max-w-[22rem] -translate-x-1/2 sm:top-10 sm:w-[22rem]"
+  >
+    <Header />
+  </div>
   <RouterView />
 </template>
 

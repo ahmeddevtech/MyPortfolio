@@ -20,21 +20,21 @@ onBeforeRouteLeave((to) => {
 </script>
 
 <template>
-  <section class="min-h-screen relative flex items-center">
-    <div class="absolute inset-5 z-0">
+  <section class="relative flex min-h-screen items-center py-16 sm:py-24 lg:py-0">
+    <div class="absolute inset-3 z-0 sm:inset-5">
       <img
-        class="w-full h-full object-cover rounded-4xl"
+        class="h-full w-full rounded-4xl object-cover"
         src="/imgs/patterns/pattern6.png"
         alt="Wallpaper"
       />
     </div>
     <div
-      class="z-10 relative w-full max-w-[1200px] mx-auto px-15 py-8 flex flex-row justify-center items-center gap-25"
+      class="relative z-10 mx-auto flex w-full max-w-[1200px] flex-col items-center justify-center gap-8 px-4 py-8 sm:gap-10 sm:px-8 sm:py-12 lg:flex-row lg:gap-25 lg:px-15 lg:py-8"
     >
-      <div class="flex-1/2 flex flex-col gap-20">
+      <div class="flex w-full flex-col gap-8 sm:gap-14 lg:flex-1/2 lg:gap-20">
         <div>
           <h1
-            class="text-8xl font-bold font-[Mogra] drop-shadow-xl/40 drop-shadow-cyan-500/50 hover:scale-105 transition-all duration-300 cursor-pointer"
+            class="cursor-pointer text-4xl font-bold font-[Mogra] drop-shadow-xl/40 drop-shadow-cyan-500/50 transition-all duration-300 hover:scale-105 sm:text-6xl md:text-7xl lg:text-8xl"
             :class="{ 'fade-in': animateOnReturn }"
             :style="animateOnReturn ? { animationDelay: '100ms' } : undefined"
           >
@@ -47,21 +47,21 @@ onBeforeRouteLeave((to) => {
         >
           <div>
             <h1
-              class="text-4xl font-bold drop-shadow-xl/20 drop-shadow-cyan-500/30"
+              class="text-xl font-bold drop-shadow-xl/20 drop-shadow-cyan-500/30 sm:text-3xl lg:text-4xl"
             >
               hello, i'm {{ mainStore.myInfo.firstName }}
               {{ mainStore.myInfo.lastName }}
             </h1>
-            <p class="text-xl mt-10">
+            <p class="mt-4 text-sm sm:mt-8 sm:text-lg lg:mt-10 lg:text-xl">
               {{ description }}
             </p>
-            <p class="text-lg my-4">Email : {{ mainStore.myInfo.email }}</p>
-            <p class="text-lg my-4">
+            <p class="my-2 break-all text-xs sm:my-4 sm:text-base lg:text-lg">Email : {{ mainStore.myInfo.email }}</p>
+            <p class="my-2 text-xs sm:my-4 sm:text-base lg:text-lg">
               Phone : {{ mainStore.myInfo.phoneNumber }}
             </p>
           </div>
           <div
-            class="social-links flex flex-row items-center justify-start gap-10 mt-10"
+            class="social-links mt-5 flex flex-row items-center justify-start gap-3 sm:mt-8 sm:gap-8 lg:mt-10 lg:gap-10"
           >
             <div
               class="social-link inline-block bg-white rounded-full p-1 cursor-pointer drop-shadow-lg drop-shadow-cyan-500/50 hover:bg-white/30 hover:drop-shadow-xl hover:drop-shadow-cyan-500/100 hover:scale-110 transition-all duration-300"
@@ -76,7 +76,7 @@ onBeforeRouteLeave((to) => {
             >
               <a :href="social.url" target="_blank" rel="noopener noreferrer">
                 <img
-                  class="w-10 h-10"
+                  class="h-7 w-7 sm:h-10 sm:w-10"
                   :src="social.icon"
                   :alt="social.accountType"
                 />
@@ -86,19 +86,19 @@ onBeforeRouteLeave((to) => {
         </div>
       </div>
 
-      <div class="flex-1/3 relative">
+      <div class="relative flex w-full justify-center lg:flex-1/3">
         <img
-          class="w-full min-w-85 rounded-none object-cover drop-shadow-xl/30 drop-shadow-cyan-500/30 transition-all duration-300 cursor-pointer hover:scale-101"
+          class="w-full max-w-[240px] cursor-pointer rounded-none object-cover drop-shadow-xl/30 drop-shadow-cyan-500/30 transition-all duration-300 hover:scale-101 sm:max-w-[360px] lg:max-w-none"
           :class="{ 'fade-in': animateOnReturn }"
           :style="animateOnReturn ? { animationDelay: '400ms' } : undefined"
           src="/imgs/profileImg.png"
           alt="Profile Image"
         />
         <div
-          class="bg-cyan-500/30 absolute w-5 h-5 rounded-full top-0 left-full m-[-10px] animate-ping"
+          class="bg-cyan-500/30 absolute top-0 left-full m-[-10px] hidden h-5 w-5 animate-ping rounded-full sm:block"
         ></div>
         <div
-          class="bg-cyan-500/50 absolute w-3 h-3 rounded-full top-0 left-full m-[-6px]"
+          class="bg-cyan-500/50 absolute top-0 left-full m-[-6px] hidden h-3 w-3 rounded-full sm:block"
         ></div>
       </div>
     </div>

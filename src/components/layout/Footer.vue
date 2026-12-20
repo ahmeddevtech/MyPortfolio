@@ -6,7 +6,7 @@ const mainStore = useMainStore();
 <template>
   <footer class="bg-gray-800 text-white py-6">
     <div class="container mx-auto px-4">
-      <p>
+      <p class="text-center text-xs sm:text-left sm:text-base">
         &copy; {{ new Date().getFullYear() }} {{ mainStore.myInfo.firstName }}
         {{ mainStore.myInfo.lastName }}. All rights reserved.
       </p>

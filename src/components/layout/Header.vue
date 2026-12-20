@@ -10,28 +10,28 @@ useBlurShiftter(currentRoute, nav, blur);
 </script>
 
 <template>
-  <section class="flex items-center">
-    <nav ref="nav" class="">
+  <section class="relative flex w-full items-center">
+    <nav ref="nav" class="w-full">
       <ul
-        class="min-w-[300px] flex justify-between border-1 py-4 px-2 pr-1 rounded-full bg-white/2 drop-shadow-lg drop-shadow-cyan-500/20 z-20"
+        class="flex w-full justify-between rounded-full border-1 bg-white/2 px-2 py-1.5 drop-shadow-lg drop-shadow-cyan-500/20 z-20 sm:py-2"
       >
-        <li>
+        <li class="flex-1">
           <RouterLink
-            class="p-6 hover:font-bold hover:drop-shadow-xl hover:drop-shadow-cyan-500/50"
+            class="flex items-center justify-center whitespace-nowrap px-2 py-3 text-xs hover:font-bold hover:drop-shadow-xl hover:drop-shadow-cyan-500/50 sm:px-4 sm:py-4 sm:text-sm"
             to="/"
             >Home</RouterLink
           >
         </li>
-        <li>
+        <li class="flex-1">
           <RouterLink
-            class="p-6 pr-4 hover:font-bold hover:drop-shadow-xl hover:drop-shadow-cyan-500/50"
+            class="flex items-center justify-center whitespace-nowrap px-2 py-3 text-xs hover:font-bold hover:drop-shadow-xl hover:drop-shadow-cyan-500/50 sm:px-4 sm:py-4 sm:text-sm"
             to="/services"
             >Services</RouterLink
           >
         </li>
-        <li>
+        <li class="flex-1">
           <RouterLink
-            class="p-6 hover:font-bold hover:drop-shadow-xl hover:drop-shadow-cyan-500/50"
+            class="flex items-center justify-center whitespace-nowrap px-2 py-3 text-xs hover:font-bold hover:drop-shadow-xl hover:drop-shadow-cyan-500/50 sm:px-4 sm:py-4 sm:text-sm"
             to="/projects"
             >Projects</RouterLink
           >
@@ -39,7 +39,7 @@ useBlurShiftter(currentRoute, nav, blur);
       </ul>
     </nav>
     <div
-      class="absolute top-0 -z-10 border-2 w-29 h-14.5 backdrop-blur-md rounded-full bg-white/10 transition-all duration-35"
+      class="absolute left-0 top-0 -z-10 h-12 w-22 rounded-full border-2 bg-white/10 backdrop-blur-md transition-[width] duration-200 ease-out sm:h-14.5 sm:w-29"
       ref="blur"
     ></div>
   </section>

@@ -31,21 +31,23 @@ const colors = [
 
 <template>
   <section
-    class="bg-gradient-to-t from-mist-800 to-neutral-900 text-white min-h-screen relative flex justify-center items-center"
+    class="relative flex min-h-screen items-start justify-center bg-gradient-to-t from-mist-800 to-neutral-900 text-white"
   >
     <div class="absolute inset-5 z-0">
-      <div ref="bgDiv" class="w-full h-full rounded-4xl"></div>
+      <div ref="bgDiv" class="h-full w-full rounded-4xl"></div>
     </div>
     <div
-      class="services relative w-full max-w-[1200px] mx-auto z-10 p-10 py-20 pt-32"
+      class="services relative z-10 mx-auto w-full max-w-[1200px] px-4 pb-10 pt-20 sm:px-8 sm:pb-16 sm:pt-28 lg:px-10 lg:py-20 lg:pt-32"
     >
       <h1
-        class="fade-in text-3xl font-bold mb-10 drop-shadow-md drop-shadow-cyan-500 inline-block hover:drop-shadow-cyan-700 hover:animate-pulse transition-all duration-300 cursor-pointer"
+        class="fade-in mb-5 inline-block cursor-pointer text-xl font-bold drop-shadow-md drop-shadow-cyan-500 transition-all duration-300 hover:animate-pulse hover:drop-shadow-cyan-700 sm:mb-8 sm:text-3xl lg:mb-10"
         style="animation-delay: 100ms"
       >
         My Services
       </h1>
-      <div class="service-cards max-w-7xl min-h-180 grid grid-cols-3 gap-10">
+      <div
+        class="service-cards grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-10"
+      >
         <ServiceCard
           v-if="services[0]"
           :serviceName="services[0].serviceName"
@@ -53,7 +55,7 @@ const colors = [
           :description="services[0].description"
           :isAvailable="services[0].isAvailable"
           :color="colors[0]"
-          class="fade-in col-span-2"
+          class="fade-in col-span-1 sm:col-span-2 lg:col-span-2"
         />
         <ServiceCard
           v-if="services[1]"
@@ -81,39 +83,39 @@ const colors = [
           :description="services[3].description"
           :isAvailable="services[3].isAvailable"
           :color="colors[3]"
-          class="fade-in col-span-2"
+          class="fade-in col-span-1 sm:col-span-2 lg:col-span-2"
         />
       </div>
-      <div class="mt-20">
+      <div class="mt-10 sm:mt-16 lg:mt-20">
         <h2
-          class="fade-in text-3xl font-bold mb-10 drop-shadow-md drop-shadow-cyan-500 inline-block hover:drop-shadow-cyan-700 hover:animate-pulse transition-all duration-300 cursor-pointer"
+          class="fade-in mb-5 inline-block cursor-pointer text-xl font-bold drop-shadow-md drop-shadow-cyan-500 transition-all duration-300 hover:animate-pulse hover:drop-shadow-cyan-700 sm:mb-8 sm:text-3xl lg:mb-10"
           style="animation-delay: 700ms"
         >
           Skills
         </h2>
         <div
-          class="fade-in my-4 mx-auto w-[90%] flex overflow-x-auto py-2 hide-scrollbar edge-blur"
+          class="fade-in edge-blur hide-scrollbar my-4 mx-auto flex w-full touch-pan-x overflow-x-auto py-2 sm:w-[90%]"
           style="animation-delay: 850ms"
         >
           <div
-            class="flex flex-row justify-center items-center gap-4 pr-1 group"
+            class="group flex flex-row items-center justify-center gap-3 pr-1 sm:gap-4"
           >
             <SkillCard
               v-for="skill in fullSkills"
               :key="skill.skillName"
               :skillName="skill.skillName"
               :icon="skill.icon"
-              class="w-62"
+              class="w-36 sm:w-50 lg:w-62"
               style="flex: 0 0 auto"
             />
           </div>
-          <div class="flex flex-row justify-center items-center gap-4 group">
+          <div class="group flex flex-row items-center justify-center gap-3 sm:gap-4">
             <SkillCard
               v-for="skill in fullSkills"
               :key="skill.skillName"
               :skillName="skill.skillName"
               :icon="skill.icon"
-              class="w-62"
+              class="w-36 sm:w-50 lg:w-62"
               style="flex: 0 0 auto"
             />
           </div>

@@ -10,7 +10,7 @@ const props = defineProps<{
 
 <template>
   <div
-    class="w-full rounded-4xl p-6 bg-transparent text-white backdrop-blur-xs flex flex-col justify-start gap-2"
+    class="flex w-full flex-col justify-start gap-2 rounded-4xl bg-transparent p-4 text-white backdrop-blur-xs sm:p-6"
     :style="{
       boxShadow: `inset 0px -20px 40px ${props.color}`,
     }"
@@ -19,23 +19,23 @@ const props = defineProps<{
       <img
         :src="props.icon"
         alt="logo"
-        class="w-16 h-16 p-2 rounded-xl bg-white/8"
+        class="h-12 w-12 rounded-xl bg-white/8 p-2 sm:h-16 sm:w-16"
         :style="{
           boxShadow: `inset 0px -20px 10px ${props.color}`,
         }"
       />
-      <h2 class="text-md font-bold">
+      <h2 class="text-sm font-bold sm:text-base">
         {{ props.serviceName }}
       </h2>
     </div>
-    <p class="text-sm text-gray-300">
+    <p class="text-xs text-gray-300 sm:text-sm">
       {{ props.description }}
     </p>
     <div
       v-if="!props.isAvailable"
-      class="w-28 h-10 bg-red-500 rounded-lg flex justify-center items-center"
+      class="flex h-9 w-24 items-center justify-center rounded-lg bg-red-500 sm:h-10 sm:w-28"
     >
-      <p class="text-white font-semibold text-sm">Not Available</p>
+      <p class="text-xs font-semibold text-white sm:text-sm">Not Available</p>
     </div>
   </div>
 </template>

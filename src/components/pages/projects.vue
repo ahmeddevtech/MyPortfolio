@@ -15,7 +15,7 @@ const stars = Array.from({ length: 100 }, (_, id) => ({
 
 <template>
   <section
-    class="relative isolate w-full min-h-screen bg-gradient-to-br from-gray-950 via-slate-950 to-blue-950 flex justify-center items-center pb-30"
+    class="relative isolate flex min-h-screen w-full flex-col items-center bg-gradient-to-br from-gray-950 via-slate-950 to-blue-950"
   >
     <div
       aria-hidden="true"
@@ -36,7 +36,7 @@ const stars = Array.from({ length: 100 }, (_, id) => ({
       ></span>
     </div>
     <div
-      class="fade-in relative z-10 w-full max-w-[1200px] mx-auto grid grid-cols-2 gap-10 p-10 mt-30"
+      class="fade-in relative z-10 mx-auto mt-20 grid w-full max-w-[1200px] grid-cols-1 gap-4 px-4 pb-8 sm:mt-28 sm:grid-cols-2 sm:gap-8 sm:px-8 lg:gap-10 lg:px-10"
       style="animation-delay: 100ms"
     >
       <ProjectCard
@@ -52,7 +52,7 @@ const stars = Array.from({ length: 100 }, (_, id) => ({
       ></ProjectCard>
     </div>
     <footer
-      class="fade-in absolute bottom-0 left-0 right-0 z-50"
+      class="fade-in relative z-50 mt-auto w-full"
       style="animation-delay: 600ms"
     >
       <Footer />

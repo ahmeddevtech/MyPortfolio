@@ -38,7 +38,7 @@
       <ProjectCard
         v-for="(project, index) in projects"
         :key="project.projectName"
-        :projectName="project.projectName"
+        :project-name="project.projectName"
         :image="project.img"
         :description="project.description"
         :technologies="project.usedLanguages"

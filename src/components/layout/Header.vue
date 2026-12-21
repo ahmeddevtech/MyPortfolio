@@ -38,8 +38,8 @@
       </ul>
     </nav>
     <div
-      class="absolute left-0 top-0 -z-10 h-12 w-22 rounded-full border-2 bg-white/10 backdrop-blur-md transition-[width] duration-200 ease-out sm:h-14.5 sm:w-29"
-      ref="blur"></div>
+      ref="blur"
+      class="absolute left-0 top-0 -z-10 h-12 w-22 rounded-full border-2 bg-white/10 backdrop-blur-md transition-[width] duration-200 ease-out sm:h-14.5 sm:w-29"></div>
   </section>
 </template>
 

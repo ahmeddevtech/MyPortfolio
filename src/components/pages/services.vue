@@ -46,35 +46,35 @@
         class="service-cards grid max-w-7xl grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3 lg:gap-10">
         <ServiceCard
           v-if="services[0]"
-          :serviceName="services[0].serviceName"
+          :service-name="services[0].serviceName"
           :icon="services[0].icon"
           :description="services[0].description"
-          :isAvailable="services[0].isAvailable"
+          :is-available="services[0].isAvailable"
           :color="colors[0]"
           class="fade-in col-span-1 sm:col-span-2 lg:col-span-2" />
         <ServiceCard
           v-if="services[1]"
-          :serviceName="services[1].serviceName"
+          :service-name="services[1].serviceName"
           :icon="services[1].icon"
           :description="services[1].description"
-          :isAvailable="services[1].isAvailable"
+          :is-available="services[1].isAvailable"
           :color="colors[1]"
           class="fade-in col-span-1" />
         <ServiceCard
           v-if="services[2]"
-          :serviceName="services[2].serviceName"
+          :service-name="services[2].serviceName"
           :icon="services[2].icon"
           :description="services[2].description"
-          :isAvailable="services[2].isAvailable"
+          :is-available="services[2].isAvailable"
           :color="colors[2]"
           class="fade-in col-span-1" />
 
         <ServiceCard
           v-if="services[3]"
-          :serviceName="services[3].serviceName"
+          :service-name="services[3].serviceName"
           :icon="services[3].icon"
           :description="services[3].description"
-          :isAvailable="services[3].isAvailable"
+          :is-available="services[3].isAvailable"
           :color="colors[3]"
           class="fade-in col-span-1 sm:col-span-2 lg:col-span-2" />
       </div>
@@ -92,7 +92,7 @@
             <SkillCard
               v-for="skill in fullSkills"
               :key="skill.skillName"
-              :skillName="skill.skillName"
+              :skill-name="skill.skillName"
               :icon="skill.icon"
               class="w-36 sm:w-50 lg:w-62"
               style="flex: 0 0 auto" />
@@ -102,7 +102,7 @@
             <SkillCard
               v-for="skill in fullSkills"
               :key="skill.skillName"
-              :skillName="skill.skillName"
+              :skill-name="skill.skillName"
               :icon="skill.icon"
               class="w-36 sm:w-50 lg:w-62"
               style="flex: 0 0 auto" />

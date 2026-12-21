@@ -1,5 +1,5 @@
 <script lang="ts">
-  let animateHomeOnNextVisit = false;
+  let animateHomeOnNextVisit: boolean = false;
 </script>
 
 <script setup lang="ts">
@@ -9,7 +9,6 @@
   const mainStore = useMainStore();
   const description: string = mainStore.createDescription();
   const animateOnReturn = animateHomeOnNextVisit;
-  animateHomeOnNextVisit = false;
 
   onBeforeRouteLeave((to) => {
     animateHomeOnNextVisit =
@@ -61,9 +60,9 @@
           <div
             class="social-links mt-5 flex flex-row items-center justify-start gap-3 sm:mt-8 sm:gap-8 lg:mt-10 lg:gap-10">
             <div
-              class="social-link inline-block bg-white rounded-full p-1 cursor-pointer drop-shadow-lg drop-shadow-cyan-500/50 hover:bg-white/30 hover:drop-shadow-xl hover:drop-shadow-cyan-500/100 hover:scale-110 transition-all duration-300"
               v-for="(social, index) in mainStore.myInfo.socialMediaAccounts"
               :key="social.accountType"
+              class="social-link inline-block bg-white rounded-full p-1 cursor-pointer drop-shadow-lg drop-shadow-cyan-500/50 hover:bg-white/30 hover:drop-shadow-xl hover:drop-shadow-cyan-500/100 hover:scale-110 transition-all duration-300"
               :class="{ 'fade-in': animateOnReturn }"
               :style="
                 animateOnReturn

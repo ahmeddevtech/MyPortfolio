@@ -1,11 +1,11 @@
-import type { MyInfo, socialMediaAcc } from "@/assets/types/interfaces";
-import { defineStore } from "pinia";
-import { reactive } from "vue";
+import type { MyInfo, socialMediaAcc } from '@/assets/types/interfaces';
+import { defineStore } from 'pinia';
+import { reactive } from 'vue';
 
 const year = new Date().getFullYear();
 
 const withBase = (path: string) =>
-  `${import.meta.env.BASE_URL.replace(/\/$/, "")}/${path.replace(/^\/+/, "")}`;
+  `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\/+/, '')}`;
 
 export const useMainStore = defineStore('mainStore', () => {
   const myInfo: MyInfo = reactive({
@@ -40,12 +40,14 @@ export const useMainStore = defineStore('mainStore', () => {
   });
 
   function createDescription(): string {
-    const domains = myInfo.subDomains.join(" & ");
+    const domains = myInfo.subDomains.join(' & ');
     return `Im ${myInfo.age} years old, ${myInfo.generalDomain} ${myInfo.work} in ${myInfo.city}, ${myInfo.country} — focused on ${domains}.`;
   }
 
   function getSocialMediaAccByType(type: string): socialMediaAcc | undefined {
-    return myInfo.socialMediaAccounts.find((item) => item.accountType.toLowerCase() === type.toLowerCase());
+    return myInfo.socialMediaAccounts.find(
+      (item) => item.accountType.toLowerCase() === type.toLowerCase(),
+    );
   }
 
   return {

@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useMainStore } from "@/stores/mainStore";
-const mainStore = useMainStore();
+  import { useMainStore } from '@/stores/mainStore';
+  const mainStore = useMainStore();
 </script>
 
 <template>

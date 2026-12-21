@@ -23,9 +23,9 @@
 
 MyPortfolio is a personal website introducing me and presenting my work in computer science and front-end development. It has three main pages:
 
-| Page | What you can find |
-| --- | --- |
-| **Home** | A short introduction, contact details, and links to my social profiles. |
+| Page         | What you can find                                                                       |
+| ------------ | --------------------------------------------------------------------------------------- |
+| **Home**     | A short introduction, contact details, and links to my social profiles.                 |
 | **Services** | My web design, Arduino, and Python services, their availability, and a skills showcase. |
 | **Projects** | Project cards with descriptions, technologies, images, and links to their repositories. |
 

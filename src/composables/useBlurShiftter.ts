@@ -1,15 +1,9 @@
-import {
-  watch,
-  onMounted,
-  onUnmounted,
-  type ComputedRef,
-  type Ref,
-} from "vue";
+import { watch, onMounted, onUnmounted, type ComputedRef, type Ref } from 'vue';
 
 export function useBlurShiftter(
   route: ComputedRef<string>,
   nav: Ref<HTMLElement | null>,
-  blur: Ref<HTMLElement | null>
+  blur: Ref<HTMLElement | null>,
 ): void {
   let currentShift = 0;
   let targetShift = 0;
@@ -66,8 +60,7 @@ export function useBlurShiftter(
       event.clientY <= surfaceRect.bottom;
 
     if (isInside) {
-      const rawShift =
-        event.clientX - surfaceRect.left - blurDiv.width / 2;
+      const rawShift = event.clientX - surfaceRect.left - blurDiv.width / 2;
       const maxShift = Math.max(0, surfaceRect.width - blurDiv.width);
       const clampedShift = Math.min(Math.max(rawShift, 0), maxShift);
 
@@ -79,16 +72,16 @@ export function useBlurShiftter(
 
   function applyRouteShift(currentRoute: string): void {
     const linkIndex =
-      currentRoute === "/"
+      currentRoute === '/'
         ? 0
-        : currentRoute === "/services"
+        : currentRoute === '/services'
           ? 1
-          : currentRoute === "/projects"
+          : currentRoute === '/projects'
             ? 2
             : -1;
     const surface = nav.value;
     const blurElement = blur.value;
-    const link = surface?.querySelectorAll<HTMLAnchorElement>("a")[linkIndex];
+    const link = surface?.querySelectorAll<HTMLAnchorElement>('a')[linkIndex];
     if (!surface || !blurElement || !link || linkIndex < 0) return;
 
     const surfaceRect = surface.getBoundingClientRect();
@@ -106,13 +99,13 @@ export function useBlurShiftter(
 
   onMounted(() => {
     applyRouteShift(route.value);
-    window.addEventListener("mousemove", handleMouseMove);
-    window.addEventListener("resize", handleResize);
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('resize', handleResize);
   });
 
   onUnmounted(() => {
-    window.removeEventListener("mousemove", handleMouseMove);
-    window.removeEventListener("resize", handleResize);
+    window.removeEventListener('mousemove', handleMouseMove);
+    window.removeEventListener('resize', handleResize);
     if (animationFrameId !== null) {
       window.cancelAnimationFrame(animationFrameId);
     }
